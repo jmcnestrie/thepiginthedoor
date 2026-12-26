@@ -1,0 +1,47 @@
+/* Fonts are served from here, so nobody else is told you came. Licences are beside them. */
+@font-face{font-family:'Cabin';src:url(fonts/cabin-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Cabin';src:url(fonts/cabin-latin-600-normal.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:'Cabin';src:url(fonts/cabin-latin-700-normal.woff2) format('woff2');font-weight:700;font-style:normal;font-display:swap}
+@font-face{font-family:'Crimson Pro';src:url(fonts/crimson-pro-latin-400-normal.woff2) format('woff2');font-weight:400;font-style:normal;font-display:swap}
+@font-face{font-family:'Crimson Pro';src:url(fonts/crimson-pro-latin-400-italic.woff2) format('woff2');font-weight:400;font-style:italic;font-display:swap}
+@font-face{font-family:'Crimson Pro';src:url(fonts/crimson-pro-latin-600-normal.woff2) format('woff2');font-weight:600;font-style:normal;font-display:swap}
+/* The ground follows the tide: pale when the causeway is open, deep sea when it is under, dark turf when it's open at night. */
+:root{color-scheme:light;--bg:#e4eee8;--ink:#12292f;--dim:#48636a;--line:#b4c9c4;--red:#b92c1a;--on:#fff;--lamp:#e2a100;--land:#6f8a48}
+:root.shut{color-scheme:dark;--bg:#10323c;--ink:#eaf2ec;--dim:#a5bfc2;--line:#2f5560;--red:#ff8a6b;--on:#10262d;--lamp:#ffd257;--land:#9fb878}
+@media(prefers-color-scheme:dark){:root:not(.shut):not([data-theme=light]){color-scheme:dark;--bg:#1c2923;--ink:#e9efe6;--dim:#a9b8aa;--line:#3b4c42;--red:#ff8a6b;--on:#1c2923;--lamp:#ffd257;--land:#9fb878}}
+:root[data-theme=dark]:not(.shut),:root.night:not(.shut){color-scheme:dark;--bg:#1c2923;--ink:#e9efe6;--dim:#a9b8aa;--line:#3b4c42;--red:#ff8a6b;--on:#1c2923;--lamp:#ffd257;--land:#9fb878}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 "Gill Sans","Gill Sans MT",Cabin,sans-serif;overflow-x:clip;transition:background 1.5s}
+h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:600;line-height:1.08;text-wrap:balance}
+a{color:inherit;text-underline-offset:3px}canvas{display:block;width:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}:focus-visible{outline:3px solid var(--lamp);outline-offset:3px}
+.wrap{max-width:660px;margin:0 auto;padding:0 20px}
+.go{background:var(--red);color:var(--on);font-weight:700;min-height:50px;padding:10px 24px;border-radius:4px}
+.go:disabled{background:none;color:var(--dim);box-shadow:inset 0 0 0 2px var(--line);cursor:default}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+header{position:relative}#now{height:min(66svh,112vw);min-height:360px}
+header h1{position:absolute;left:20px;top:16px;font-size:clamp(38px,10.5vw,64px);color:#fff;letter-spacing:-.01em;text-shadow:0 1px 14px #0b2a3a55}
+#clock{position:absolute;right:20px;top:24px;color:#fff;font-size:17px;text-align:right;text-shadow:0 1px 8px #0b2a3a88;font-variant-numeric:tabular-nums}
+#state{padding-top:26px;padding-bottom:30px}#state h2{font-size:32px}#state p{margin:8px 0 18px;font-size:18px;color:var(--dim)}
+#real{font-size:14px;color:var(--dim);margin-top:16px!important}
+#intro{border-top:1px solid var(--line);padding-top:22px;padding-bottom:26px}#intro p+p{margin-top:12px}
+#read{padding-bottom:20px;scroll-margin-top:0}#then{height:min(58svh,84vw);max-height:560px;min-height:280px}
+#read .wrap{padding-top:26px}#read h2{font-size:clamp(34px,9vw,46px)}#when{color:var(--dim);margin-top:8px}
+#who{margin-top:14px;color:var(--dim)}#who summary{cursor:pointer;min-height:44px;display:flex;align-items:center;text-decoration:underline;text-underline-offset:4px}#who p{margin:4px 0 10px;font-size:16px}
+#text{font:20px/1.56 "Crimson Pro",Georgia,serif;margin-top:22px}#text p+p{margin-top:.72em}#text p:first-child::first-line{font-weight:600}
+#after{margin:34px 0 26px;padding-top:20px;border-top:1px solid var(--line)}#after p{margin-bottom:16px}
+#moved{position:fixed;left:50%;bottom:calc(16px + env(safe-area-inset-bottom));transform:translateX(-50%);white-space:nowrap;box-shadow:0 6px 24px #0006;z-index:5}[hidden]{display:none!important}
+#day{padding-top:34px;padding-bottom:40px;border-top:1px solid var(--line)}#day h2,#true h2{font-size:32px}#count{color:var(--dim);margin-top:8px}
+#chart{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));height:230px;margin:22px -8px 0;position:relative}
+#chart svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+#chart button{position:relative;display:grid;place-items:center;grid-row:1}#chart .I{grid-row:1}#chart .L{grid-row:2}
+#chart i{width:18px;height:18px;border-radius:50%;box-shadow:inset 0 0 0 2px var(--dim);background:var(--bg)}
+#chart .got i{background:var(--ink);box-shadow:none}#chart .live i{box-shadow:0 0 0 4px var(--lamp)}#chart [aria-current=true] i{background:var(--red);box-shadow:none}#chart .live[aria-current=true] i{box-shadow:0 0 0 4px var(--lamp)}
+.ends{display:flex;justify-content:space-between;color:var(--dim);font-size:15px;margin-top:6px}
+#note{min-height:3em;margin-top:14px}
+#list{list-style:none;margin:14px 0 0;padding:0}#list button{display:flex;gap:14px;width:100%;text-align:left;padding:11px 0;border-top:1px solid var(--line);min-height:44px}#list span:first-child{flex:none;width:74px;color:var(--dim);font-variant-numeric:tabular-nums}#list span:last-child{margin-left:auto;color:var(--dim);flex:none}
+#true{padding-top:34px;padding-bottom:70px;border-top:1px solid var(--line)}#true p{margin-top:14px}#true .s{font-size:15px;color:var(--dim)}
+/* The warning comes first, on every visit, and can't be dismissed. */
+#real{background:#17120f;color:#fff;font-size:16px;line-height:1.35;margin:0!important;padding:11px 20px}#real b{color:#ffd257}#real a{color:#fff;font-weight:600}
+#feet{font-size:15px!important;margin:12px 0 0!important}
+#foot{padding-top:30px;padding-bottom:64px;border-top:1px solid var(--line)}#foot p+p{margin-top:12px}#foot .s{font-size:15px;color:var(--dim)}

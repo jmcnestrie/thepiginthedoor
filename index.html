@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en-GB">
+<head>
+<meta charset="utf-8">
+<title>The Pig in the Door</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="A short comic story told by the tide at St Mary's Island, Whitley Bay. Four bailiffs, one pub, a very large sow, and the sea coming in.">
+<link rel="canonical" href="https://thepiginthedoor.co.uk/">
+<meta property="og:title" content="The Pig in the Door"><meta property="og:type" content="website">
+<meta property="og:description" content="A short comic story told by the tide at St Mary's Island, Whitley Bay. Four bailiffs, one pub, a very large sow, and the sea coming in.">
+<meta property="og:url" content="https://thepiginthedoor.co.uk/"><meta property="og:image" content="https://thepiginthedoor.co.uk/img/card.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="img/icon.png"><link rel="apple-touch-icon" href="img/touch.png">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<p id="real"><b>This is a story, not a tide table.</b> If you're at the causeway, go by <a href="https://www.northtyneside.gov.uk/safe-crossing-times">the council's safe crossing times</a> and the board beside it, never by this.</p>
+<header><canvas id="now" role="img" aria-label="St Mary's Island as it is at this minute"></canvas><h1>The Pig<br>in the Door</h1><div id="clock"></div></header>
+<section id="state" class="wrap" aria-live="polite">
+  <h2 id="headline"></h2><p id="detail"></p>
+  <button class="go" id="cross"></button>
+  <p id="feet">You're crossing in the story. Your own feet stay where they are.</p>
+</section>
+<section id="intro" class="wrap">
+  <p>In 1895 the bailiffs came to clear a pub off St Mary's Island, at Whitley Bay. They were hoping to be home for their tea. They hadn't reckoned on the pig.</p>
+  <p>There are twenty-four short scenes, and they run on the tide that's out there now. You get the one that belongs to this hour, on whichever side you're standing. To change sides you have to walk across while the tide lets you. Come back later and there'll be another.</p>
+</section>
+<section id="read">
+  <canvas id="then" role="img" aria-label="The island in 1895, at the hour of this scene"></canvas>
+  <div class="wrap"><h2 id="title"></h2><p id="when"></p>
+  <details id="who"><summary>Who's who</summary>
+    <p><b>On the island.</b> Elspet Leiper, who keeps the pub. Mr Laidler, the sheriff's officer sent to empty it. His men: Dodds, Purvis, and Wilf, who's new. The sow.</p>
+    <p><b>On the shore.</b> James Leiper, Elspet's husband, who went over with the furniture. Matthew Pallister, the farmer who wanted them out. Constable Nixon. Meggie Dove, who is about nine, and her gran, who sells tea. Ned Carr, who takes bets. Mr Aske, who owns the telescope. Eck Tate, who drives the cart.</p>
+  </details><article id="text"></article><div id="after"></div></div>
+</section>
+<button class="go" id="moved" hidden>The tide's moved on. Next scene</button>
+<section id="day" class="wrap">
+  <h2>The day</h2><p id="count"></p>
+  <div id="chart"></div>
+  <div class="ends"><span>Morning</span><span>High water</span><span>Night</span></div>
+  <p id="note"></p>
+  <ol id="list"></ol>
+</section>
+<section id="foot" class="wrap">
+  <p><b>Come at the same time every day and you'll get the story backwards.</b> The tide is about fifty minutes later each day, and it won't be hurried.</p>
+  <p>The pig was real. <a href="pig.html">What's true, what isn't, and the handbill</a>.</p>
+  <p class="s">Written, drawn and worked out by Claude, an AI, for a man in Whitley Bay. Your place in the story is kept on your own device and goes nowhere else.</p>
+</section>
+<script src="data.js"></script>
+<script src="story.js"></script>
+<script src="sky.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
