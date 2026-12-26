@@ -202,7 +202,8 @@ class Picture {
   }
   walker(o, P, dark, clock) {
     const { h } = this, u = h * .01; let v = 1 - o.walk, x, y, s;
-    if (v <= 0) { x = this.ix - 5.4*u; y = h * .618 - 1*u; s = h * .02; } else { x = this.spine(v); y = this.row(v) - Math.abs(Math.sin(clock * 8)) * (o.walking ? h * .003 : 0); s = h * lerp(.021, .078, v); }
+    if (v <= 0) { x = this.ix - 5.4*u; y = h * .618 - 1*u; s = h * .02; } else { const up = clamp((v - .84) / .16); x = this.spine(v) - up * h * .012; y = this.row(v) + up * up * (3 - 2 * up) * h * .042 - Math.abs(Math.sin(clock * 8)) * (o.walking ? h * .003 : 0);      // up on the grass, clear of the highest tide
+      s = h * lerp(.021, .078, v); }
     if (dark > .3) this.light(x + s * .3, y - s * .42, s * 1.8, [255,214,130], .9);
     this.person(x, y, s, '#c8321f'); this.c.fillStyle = dark > .3 ? '#ffe9b0' : '#3b2a20'; this.c.fillRect(x + s * .22, y - s * .5, s * .13, s * .2);
   }
